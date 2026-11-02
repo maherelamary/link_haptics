@@ -1,0 +1,53 @@
+name: link_haptics
+description: Haptic feedback for Flutter — composable patterns with parameter curves, plus iOS and Android's own haptic constants and the intents that pair them.
+version: 1.0.0
+homepage: https://github.com/maherelamary/link_haptics
+repository: https://github.com/maherelamary/link_haptics
+issue_tracker: https://github.com/maherelamary/link_haptics/issues
+
+topics:
+  - haptics
+  - haptic-feedback
+  - vibration
+  - core-haptics
+
+# Shown on pub.dev. From Flutter Haptics Tactile, the showcase app built on
+# this package. Kept small (WebP, 1080 px wide) because they ship in the
+# package archive.
+screenshots:
+  - description: 'Flutter Haptics Tactile, a showcase app where every haptic comes with its reasoning.'
+    path: doc/screenshots/home.webp
+  - description: 'Both vocabularies: every iOS and Android constant, playable, with the meanings that use it.'
+    path: doc/screenshots/system.webp
+  - description: 'An intent per meaning: each platform''s own constant, with a pattern to recover with.'
+    path: doc/screenshots/gallery.webp
+  - description: 'Pattern Studio: compose taps and rumbles, then feel them on cheaper hardware tiers.'
+    path: doc/screenshots/studio.webp
+  - description: 'Export a composed pattern as Dart or as an AHAP file.'
+    path: doc/screenshots/export.webp
+
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Pacing reads the time through `clock` so that `testWidgets` can advance
+  # it. DateTime.now() is not faked by a pump, which would make a handle drop
+  # haptics in its users' widget tests.
+  clock: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.linkdevelopment.linkHaptics
+        pluginClass: LinkHapticsPlugin
+      ios:
+        pluginClass: LinkHapticsPlugin
